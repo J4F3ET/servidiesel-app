@@ -1,1 +1,60 @@
-/* You can add global styles to this file, and also import other style files */
+@import 'tailwindcss';
+:root {
+  color-scheme: light dark;
+  --primary-button-hover: #00570c ;
+  --backdrop-color: #272727cc;
+  --sl-color-accent: #40c26d  ;
+  --sl-color-accent-high: #6ccd8b;
+  --sl-color-accent-low: #235d2b ;
+  --sl-color-black: #181818;
+  --sl-color-gray-1: #eee;
+  --sl-color-gray-2: #c2c2c2;
+  --sl-color-gray-3: #8b8b8b;
+  --sl-color-gray-4: #585858;
+  --sl-color-gray-5: #383838;
+  --sl-color-gray-6: #272727;
+  --sl-color-white: #fff;
+  --yellow-hsl: 43.3, 96.4%, 56.3%;
+  --overlay-yellow: hsla(var(--yellow-hsl), 0.2);
+  --border: hsla(var(--border-neutral), 0.4);
+  --border-neutral: 0, 0%, 25.1%;
+  &[data-theme='light'] {
+      --backdrop-color: #f6f6f699;
+      --sl-color-accent-high: #235d2b;
+      --sl-color-accent-low: #6ccd8b;
+      --sl-color-black: #fff;
+      --sl-color-gray-1: #272727;
+      --sl-color-gray-2: #383838;
+      --sl-color-gray-3: #585858;
+      --sl-color-gray-4: #8b8b8b;
+      --sl-color-gray-5: #c2c2c2;
+      --sl-color-gray-6: #eee;
+      --sl-color-gray-7: #f6f6f6;
+      --sl-color-white: #181818;
+      --yellow-hsl: 47.9, 95.8%, 53.1%;
+      --border-yellow: 54.9, 96.7%, 88%;
+      --border: hsla(var(--border-yellow), 0.4);
+    }
+  }
+
+.page {
+  background: linear-gradient(215deg, var(--overlay-yellow), transparent 40%),
+    radial-gradient(var(--overlay-yellow), transparent 40%) no-repeat center center / cover,
+    radial-gradient(var(--overlay-yellow), transparent 65%) no-repeat center center / cover;
+  background-blend-mode: overlay;
+}
+
+select {
+  background-image: none;
+  box-shadow: none;
+}
+
+.sl-link-button.primary:hover {
+  background-color: var(--primary-button-hover);
+  transition: background-color 300ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.sl-link-button.primary:hover svg {
+  transform: translateX(0.25rem);
+  transition: transform 300ms cubic-bezier(0.4, 0, 0.2, 1);
+}
